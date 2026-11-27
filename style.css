@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  color: #395443;
+  background: #e0f7de;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 8px;
+}
+
+main {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+/* Canvasに描いたボタンに、本物のタップ・キーボード操作を重ねる。 */
+#action {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#action:focus-visible {
+  outline: 3px solid #22854a;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.toolbar button, .toolbar a {
+  font: inherit;
+  color: inherit;
+  background: #fffff6;
+  border: 1px solid #395443;
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+#status {
+  text-align: center;
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+#video {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: 0;
+  bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (orientation: landscape) {
+  main {
+    width: min(100%, 1200px, calc((100svh - 82px) * 5 / 3));
+  }
+}
